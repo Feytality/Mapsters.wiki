@@ -12,9 +12,9 @@ Use *camelBack*, starting with lowercase
 * AudioSystem **myAudioSystem;**
 
 ###Private Member Variables
-Use _camelBack, starting with underscore and lowercase
-* _myMap;
-* _myCamera;
+Use mCamelBack, starting with a lowercase 'm'
+* mMyMap;
+* mMyCamera;
 
 ###Generic Variable names
 Generic variable names should have the same name as their type
