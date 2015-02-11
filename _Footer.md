@@ -1,1 +1,1 @@
-Mapsters 4 lyfe
+Mapsters - Project Standards - Updated February 11, 2015
