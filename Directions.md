@@ -32,12 +32,13 @@ Each `DirectionLeg[]` has a `DirectionStep[]` BINGO! Leaf node
     public TravelMode travelMode;
     public DirectionsStep[] subSteps;
 ```
+### But Djoge, y u sei dis?
 
-> I lied though, when i said Leaf node. Each directionStep can have SUBSTEPS!! This is only the case if we specify transit, which is what STM is n'est pas?
+I lied though, when i said Leaf node. Each `directionStep` can have SUBSTEPS!! This is only the case if we specify transit, which is what STM is n'est pas?
 
 ***
 
-Here's a quick example:
+### Here's a quick example:
 ``` java
 GeoApiContext context = new GeoApiContext().setApiKey(WEB_API_KEY_NOT_BLOODY_ANDROID_KEY);
 
