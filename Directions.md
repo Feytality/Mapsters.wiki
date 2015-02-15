@@ -42,25 +42,27 @@ I lied though, when i said Leaf node. Each `directionStep` can have SUBSTEPS!! T
 ``` java
 GeoApiContext context = new GeoApiContext().setApiKey(WEB_API_KEY_NOT_BLOODY_ANDROID_KEY);
 
-            DirectionsApiRequest dar = DirectionsApi.getDirections(context, "3404 Lasalle Blvd", "7141 Sherbrooke Street West, Montreal, QC H4B 1R6");
-            dar.setCallback(new PendingResult.Callback<DirectionsRoute[]>() {
-                @Override
-                public void onResult(DirectionsRoute[] result) {
-                    Log.i("LENGTH", ""+result.length);
-                    for (DirectionsRoute route : result) {
-                        EncodedPolyline lineDirection = route.overviewPolyline;
-                        List<com.google.maps.model.LatLng> decodedPath =  lineDirection.decodePath();
-                        for (com.google.maps.model.LatLng latLng : decodedPath) {
-                            Log.i("Directions", latLng.toString());
-                        }
-                        Log.i("Directions", lineDirection.getEncodedPath());
-                    }
+DirectionsApiRequest dar = DirectionsApi.getDirections(context, "3404 Lasalle Blvd", "7141 Sherbrooke Street West, Montreal, QC H4B 1R6");
+dar.setCallback(new PendingResult.Callback<DirectionsRoute[]>() {
+    @Override
+    public void onResult(DirectionsRoute[] result) {
+        Log.i("LENGTH", ""+result.length);
+        for (DirectionsRoute route : result) {
+            EncodedPolyline lineDirection = route.overviewPolyline;
+            List<com.google.maps.model.LatLng> decodedPath =  lineDirection.decodePath();
+            for (com.google.maps.model.LatLng latLng : decodedPath) {
+                Log.i("Directions", latLng.toString());
+            }
+            Log.i("Directions", lineDirection.getEncodedPath());
+         }
 
-                }
+    }
 
-                @Override
-                public void onFailure(Throwable e) {
-                    Log.e("QQ", e.toString());
-                }
-            });
+    @Override
+    public void onFailure(Throwable e) {
+        Log.e("QQ", e.toString());
+    }
+}); //lel
 ```
+
+Warning this example may or may not contain a  trailing `});`
